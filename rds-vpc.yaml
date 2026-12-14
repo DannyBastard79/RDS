@@ -1,0 +1,67 @@
+# Description of what this change includes
+# Revision number
+# Date
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Create a VPC spanning three Availability Zones in US-West-2
+
+Resources:
+  DansanVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: VPC-dansan9207
+
+  PublicSubnetAZ1:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref DansanVPC
+      CidrBlock: 10.0.1.0/24
+      AvailabilityZone: us-west-2a
+      Tags:
+        - Key: Name
+          Value: VPC-dansan9207-Subnet-AZ1
+
+  PublicSubnetAZ2:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref DansanVPC
+      CidrBlock: 10.0.2.0/24
+      AvailabilityZone: us-west-2b
+      Tags:
+        - Key: Name
+          Value: VPC-dansan9207-Subnet-AZ2
+
+  PublicSubnetAZ3:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref DansanVPC
+      CidrBlock: 10.0.3.0/24
+      AvailabilityZone: us-west-2c
+      Tags:
+        - Key: Name
+          Value: VPC-dansan9207-Subnet-AZ3
+  RdsInstance:
+     Type: AWS::RDS::DBInstance
+     Properties:
+       VPCSecurityGroups:
+       - <SECURITY-GROUP-ID>
+       AllocatedStorage: '5'
+       DBInstanceClass: db.t3.micro
+       DBInstanceIdentifier: playground-db
+       Engine: MySQL
+       MasterUsername: Admin
+       MasterUserPassword: CloudAcademy123!
+Outputs:
+  VPCID:
+    Description: ID of the created VPC
+    Value: !Ref DansanVPC
+
+  VPCName:
+    Description: Name of the created VPC
+    Value: VPC-dansan9207
+
+ 
